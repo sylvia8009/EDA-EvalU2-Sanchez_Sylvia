@@ -13,6 +13,14 @@ public class ArbolBST {
     private NodoBST insertarRecursivo(NodoBST actual, int valor) {
         // TODO 1 (Issue #1): Implementar insercion en Arbol Binario de Busqueda (izquierdo < raiz < derecho).
         // Si actual == null, retornar new NodoBST(valor). Ignorar duplicados.
+        if (actual == null) {
+            return new NodoBST(valor);
+        }
+        if (valor < actual.dato) {
+            actual.izquierdo = insertarRecursivo(actual.izquierdo, valor);
+        } else if (valor > actual.dato) {
+            actual.derecho = insertarRecursivo(actual.derecho, valor);
+        }
         return actual;
     }
 
@@ -25,5 +33,10 @@ public class ArbolBST {
 
     private void inordenRecursivo(NodoBST actual) {
         // TODO 1 (Issue #1): Imprimir " " + actual.dato siguiendo el orden Izquierdo -> Raiz -> Derecho.
+        if (actual != null) {
+            inordenRecursivo(actual.izquierdo);
+            System.out.print(" " + actual.dato);
+            inordenRecursivo(actual.derecho);
+        }
     }
 }
